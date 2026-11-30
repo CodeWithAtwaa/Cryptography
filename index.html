@@ -3,74 +3,118 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="keywords" content="playfair, caeser, Affine, Vigenere">
+    <meta name="keywords" content="Playfair, DES, cryptography, cipher">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Playfair Cipher Dashboard</title>
+    <title>Cryptography Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <div class="container">
-        <h1>Playfair Cipher</h1>
+        <h1>Cryptography Lab</h1>
 
-        <div class="forms">
-            <form id="cipher-form">
-                <div class="fm">
-                    <label for="message">Message</label>
-                    <input type="text" id="message" placeholder="Enter Your Message" name="message" required>
-                </div>
+        <nav class="cipher-tabs" aria-label="Choose a cipher">
+            <button type="button" class="cipher-tab active" data-panel="playfair-panel" aria-selected="true">Playfair</button>
+            <button type="button" class="cipher-tab" data-panel="des-panel" aria-selected="false">DES</button>
+        </nav>
 
-                <div class="fm">
-                    <label for="key">Key</label>
-                    <input type="text" id="key" placeholder="Enter Your Key" name="key" required>
-                </div>
+        <section id="playfair-panel" class="cipher-panel active">
+            <h2 class="panel-title">Playfair Cipher</h2>
+            <div class="forms">
+                <form id="cipher-form">
+                    <div class="fm">
+                        <label for="message">Message</label>
+                        <input type="text" id="message" placeholder="Enter Your Message" name="message" required>
+                    </div>
 
-                <div class="list">
-                    <select name="list" id="list">
-                        <option value="encryption">Encryption</option>
-                        <option value="decryption">Decryption</option>
-                    </select>
-                </div>
+                    <div class="fm">
+                        <label for="key">Key</label>
+                        <input type="text" id="key" placeholder="Enter Your Key" name="key" required>
+                    </div>
 
-                <button type="submit">Process Text</button>
-            </form>
-        </div>
+                    <div class="list">
+                        <select name="list" id="list">
+                            <option value="encryption">Encryption</option>
+                            <option value="decryption">Decryption</option>
+                        </select>
+                    </div>
 
-        <div class="grid" id="matrix-grid">
-            <div class="cell">A</div>
-            <div class="cell">B</div>
-            <div class="cell">C</div>
-            <div class="cell">D</div>
-            <div class="cell">E</div>
-            <div class="cell">F</div>
-            <div class="cell">G</div>
-            <div class="cell">H</div>
-            <div class="cell">I</div>
-            <div class="cell">K</div>
-            <div class="cell">L</div>
-            <div class="cell">M</div>
-            <div class="cell">N</div>
-            <div class="cell">O</div>
-            <div class="cell">P</div>
-            <div class="cell">Q</div>
-            <div class="cell">R</div>
-            <div class="cell">S</div>
-            <div class="cell">T</div>
-            <div class="cell">U</div>
-            <div class="cell">V</div>
-            <div class="cell">W</div>
-            <div class="cell">X</div>
-            <div class="cell">Y</div>
-            <div class="cell">Z</div>
-        </div>
+                    <button type="submit">Process Text</button>
+                </form>
+            </div>
 
-        <div class="result-section" id="result-box">
-            <h2>Output Result</h2>
-            <div id="final-result"></div>
+            <div class="grid" id="matrix-grid">
+                <div class="cell">A</div>
+                <div class="cell">B</div>
+                <div class="cell">C</div>
+                <div class="cell">D</div>
+                <div class="cell">E</div>
+                <div class="cell">F</div>
+                <div class="cell">G</div>
+                <div class="cell">H</div>
+                <div class="cell">I</div>
+                <div class="cell">K</div>
+                <div class="cell">L</div>
+                <div class="cell">M</div>
+                <div class="cell">N</div>
+                <div class="cell">O</div>
+                <div class="cell">P</div>
+                <div class="cell">Q</div>
+                <div class="cell">R</div>
+                <div class="cell">S</div>
+                <div class="cell">T</div>
+                <div class="cell">U</div>
+                <div class="cell">V</div>
+                <div class="cell">W</div>
+                <div class="cell">X</div>
+                <div class="cell">Y</div>
+                <div class="cell">Z</div>
+            </div>
 
-            <h3>Step-by-Step Analysis</h3>
-            <div id="steps-log"></div>
-        </div>
+            <div class="result-section" id="result-box">
+                <h2>Output Result</h2>
+                <div id="final-result"></div>
+
+                <h3>Step-by-Step Analysis</h3>
+                <div id="steps-log"></div>
+            </div>
+        </section>
+
+        <section id="des-panel" class="cipher-panel">
+            <h2 class="panel-title">DES — Data Encryption Standard</h2>
+            <p class="panel-description">Explore the classic 16-round Feistel cipher, one 64-bit block at a time.</p>
+            <div class="security-note">DES and ECB mode are obsolete and insecure. Use this implementation for learning only, never to protect real data.</div>
+
+            <div class="forms">
+                <form id="des-form">
+                    <div class="fm">
+                        <label for="des-message">Plaintext or ciphertext</label>
+                        <textarea id="des-message" name="message" rows="4" maxlength="512" placeholder="Enter text to encrypt, or hexadecimal ciphertext to decrypt" required></textarea>
+                        <small id="des-input-help">Encryption accepts UTF-8 text. Decryption accepts hexadecimal ciphertext.</small>
+                    </div>
+                    <div class="fm">
+                        <label for="des-key">DES key (8 ASCII characters)</label>
+                        <input type="text" id="des-key" name="key" maxlength="8" autocomplete="off" placeholder="Example: 13345779" required>
+                        <small>Exactly 8 ASCII characters (64 bits including parity bits).</small>
+                    </div>
+                    <div class="fm">
+                        <label for="des-mode">Operation</label>
+                        <select id="des-mode" name="mode">
+                            <option value="encryption">Encrypt</option>
+                            <option value="decryption">Decrypt</option>
+                        </select>
+                    </div>
+                    <button type="submit">Run DES</button>
+                </form>
+            </div>
+
+            <p id="des-error" class="des-error" role="alert" aria-live="polite"></p>
+            <div id="des-result" class="des-result" aria-live="polite">
+                <h3>Final output</h3>
+                <pre id="des-final-result"></pre>
+                <div id="des-trace"></div>
+            </div>
+        </section>
     </div>
     <script src="main.js"></script>
 </body>

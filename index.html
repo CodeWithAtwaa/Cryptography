@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigenère Cipher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Vigenère Cipher</h1>
+            <p class="description">
+                Encrypt and decrypt messages using the Vigenère Cipher and visualize how the algorithm works step by step.
+            </p>
+        </header>
+
+        <section class="input-section">
+            <form id="cipherForm">
+                <div class="form-group">
+                    <label for="plaintext">Your Message</label>
+                    <textarea name="plaintext" id="plaintext" placeholder="Enter your plaintext or ciphertext..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="key">Encryption Key</label>
+                    <input type="text" name="key" id="key" placeholder="Enter your key (e.g. LEMON)..." required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="operation">Operation</label>
+                    <select id="operation" name="operation">
+                        <option value="encrypt">Encryption</option>
+                        <option value="decrypt">Decryption</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">Execute Cipher</button>
+                    <button type="reset" class="btn btn-reset">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="result-section hidden" id="visualizer">
+            <h2>Execution Visualization</h2>
+
+            <div class="final-result">
+                <h3>Final Output</h3>
+                <textarea id="result" placeholder="Your result will appear here..." readonly></textarea>            </div>
+
+            
+            <div class="visual-card">
+                <h3>1. Key Repetition</h3>
+                <p class="hint">
+                    The key repeats to match the number of letters in your message. Non-alphabetic characters are ignored.
+                </p>
+                <div class="character-row">
+                    <span>Text:</span>
+                    <div id="plainRow" class="char-grid"></div>
+                </div>
+                <div class="character-row">
+                    <span>Key:</span>
+                    <div id="keyRow" class="char-grid"></div>
+                </div>
+            </div>
+
+            <!-- 2. Formula Explanation -->
+            <div class="visual-card">
+                <h3>2. Shift Calculation Formula</h3>
+                <p class="hint" id="formulaHint">
+                    Each letter is converted to a number (A=0 to Z=25). Formula: <strong>C = (P + K) mod 26</strong>
+                </p>
+            </div>
+
+            <div class="visual-card">
+                <h3>3. Complete Execution Table</h3>
+                <p class="hint">
+                    A complete breakdown of every character processed by the algorithm.
+                </p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Input</th>
+                                <th>Key</th>
+                                <th>Calculation</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody id="executionTable">
+                            
+
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
